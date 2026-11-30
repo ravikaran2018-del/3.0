@@ -1,0 +1,87 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "third_party_administrator"
+  },
+  "market_segment": "self_insured",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "out_of_network": [
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "45378",
+      "description": "Diagnostic colonoscopy",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "44-1234567", "business_name": "Westside Gastroenterology Associates" },
+          "billing_class": "professional",
+          "service_code": "24",
+          "payments": [
+            { "allowed_amount": 640.0, "billed_charge": 1500.0, "npi": ["1700000001", "1700000002"] }
+          ]
+        },
+        {
+          "tin": { "ein": "44-7654321", "business_name": "Westside Surgery Center" },
+          "billing_class": "institutional",
+          "setting": "outpatient",
+          "payments": [
+            { "allowed_amount": 1120.4, "billed_charge": 2600.0, "npi": ["1700000003"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "93000",
+      "description": "Electrocardiogram, routine, with interpretation and report",
+      "allowed_amounts": [
+        {
+          "tin": { "npi": "1700000010" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "billing_code_modifiers": ["TC"],
+          "payments": [
+            { "allowed_amount": 28.5, "billed_charge": 75.0, "npi": ["1700000010"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "291",
+      "description": "Heart failure and shock with MCC",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "66-1111111", "business_name": "St. Mary Medical Center" },
+          "billing_class": "institutional",
+          "setting": "inpatient",
+          "payments": [
+            { "allowed_amount": 9875.0, "billed_charge": 31000.0, "npi": ["1700000020"] },
+            { "allowed_amount": 10240.6, "billed_charge": 33500.0, "npi": ["1700000021"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
