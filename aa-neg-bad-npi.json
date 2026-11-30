@@ -1,0 +1,45 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "large_group",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "out_of_network": [
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office visit, established patient",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "55-5555555", "business_name": "Lakeside Family Practice" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "payments": [
+            { "allowed_amount": 95.0, "billed_charge": 180.0, "npi": ["NOT-A-NPI"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
