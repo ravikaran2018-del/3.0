@@ -1,0 +1,61 @@
+{
+  "out_of_network": [
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "27447",
+      "description": "Total knee arthroplasty",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "22-3344556", "business_name": "Summit Orthopedics PC" },
+          "billing_class": "professional",
+          "service_code": "21",
+          "billing_code_modifiers": ["AS"],
+          "payments": [
+            { "allowed_amount": 1850.0, "billed_charge": 4200.0, "npi": ["1666777888"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "93000",
+      "description": "Electrocardiogram, complete",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "33-4455667", "business_name": "Heart Health Associates" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "payments": [
+            { "allowed_amount": 45.0, "billed_charge": 120.0, "npi": ["1777888999"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "small_group",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer"
+    }
+  }
+}
