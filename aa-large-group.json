@@ -1,0 +1,115 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "large_group",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "out_of_network": [
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "70551",
+      "description": "MRI brain without contrast",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "12-3456789", "business_name": "Main Street Imaging LLC" },
+          "billing_class": "professional",
+          "service_code": "22",
+          "billing_code_modifiers": ["26"],
+          "payments": [
+            { "allowed_amount": 420.0, "billed_charge": 900.0, "npi": ["1234567890", "1987654321"] },
+            { "allowed_amount": 380.5, "billed_charge": 850.0, "npi": ["1112223334"] }
+          ]
+        },
+        {
+          "tin": { "npi": "1555666777" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "payments": [
+            { "allowed_amount": 210.0, "billed_charge": 450.0, "npi": ["1555666777"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "470",
+      "description": "Major hip and knee joint replacement without MCC",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "98-7654321", "business_name": "Riverside General Hospital" },
+          "billing_class": "institutional",
+          "setting": "inpatient",
+          "payments": [
+            { "allowed_amount": 18250.75, "billed_charge": 42000.0, "npi": ["1444555666"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "HCPCS",
+      "billing_code_type_version": "2026",
+      "billing_code": "A0420",
+      "description": "Ambulance service, ground mileage",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "123456789", "business_name": "Metro Ambulance Services" },
+          "billing_class": "professional",
+          "setting": "outpatient",
+          "service_code": "41",
+          "billing_code_modifiers": ["QM", "GM"],
+          "payments": [
+            { "allowed_amount": 485.0, "billed_charge": 620.0, "npi": ["2345678901", "3456789012"] }
+          ]
+        }
+      ]
+    },
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office visit, established patient",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "55-5555555", "business_name": "Lakeside Family Practice" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "payments": [
+            { "allowed_amount": 95.0, "billed_charge": 180.0, "npi": ["1000000001"] },
+            { "allowed_amount": 102.25, "billed_charge": 200.0, "npi": ["1000000002"] },
+            { "allowed_amount": 88.0, "billed_charge": 175.0, "npi": ["1000000003"] }
+          ]
+        },
+        {
+          "tin": { "ein": "55-5555555", "business_name": "Lakeside Family Practice" },
+          "billing_class": "professional",
+          "service_code": "02",
+          "payments": [
+            { "allowed_amount": 70.0, "billed_charge": 140.0, "npi": ["1000000001"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
