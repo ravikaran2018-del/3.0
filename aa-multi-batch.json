@@ -1,0 +1,54 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "large_group",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "out_of_network": [
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10001", "description": "Batch item 01", "allowed_amounts": [ { "tin": { "ein": "11-0000001" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 101.0, "billed_charge": 201.0, "npi": ["1900000001"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10002", "description": "Batch item 02", "allowed_amounts": [ { "tin": { "ein": "11-0000002" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 102.0, "billed_charge": 202.0, "npi": ["1900000002"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10003", "description": "Batch item 03", "allowed_amounts": [ { "tin": { "ein": "11-0000003" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 103.0, "billed_charge": 203.0, "npi": ["1900000003"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10004", "description": "Batch item 04", "allowed_amounts": [ { "tin": { "ein": "11-0000004" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 104.0, "billed_charge": 204.0, "npi": ["1900000004"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10005", "description": "Batch item 05", "allowed_amounts": [ { "tin": { "ein": "11-0000005" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 105.0, "billed_charge": 205.0, "npi": ["1900000005"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10006", "description": "Batch item 06", "allowed_amounts": [ { "tin": { "ein": "11-0000006" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 106.0, "billed_charge": 206.0, "npi": ["1900000006"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10007", "description": "Batch item 07", "allowed_amounts": [ { "tin": { "ein": "11-0000007" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 107.0, "billed_charge": 207.0, "npi": ["1900000007"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10008", "description": "Batch item 08", "allowed_amounts": [ { "tin": { "ein": "11-0000008" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 108.0, "billed_charge": 208.0, "npi": ["1900000008"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10009", "description": "Batch item 09", "allowed_amounts": [ { "tin": { "ein": "11-0000009" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 109.0, "billed_charge": 209.0, "npi": ["1900000009"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10010", "description": "Batch item 10", "allowed_amounts": [ { "tin": { "ein": "11-0000010" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 110.0, "billed_charge": 210.0, "npi": ["1900000010"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10011", "description": "Batch item 11", "allowed_amounts": [ { "tin": { "ein": "11-0000011" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 111.0, "billed_charge": 211.0, "npi": ["1900000011"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10012", "description": "Batch item 12", "allowed_amounts": [ { "tin": { "ein": "11-0000012" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 112.0, "billed_charge": 212.0, "npi": ["1900000012"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10013", "description": "Batch item 13", "allowed_amounts": [ { "tin": { "ein": "11-0000013" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 113.0, "billed_charge": 213.0, "npi": ["1900000013"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10014", "description": "Batch item 14", "allowed_amounts": [ { "tin": { "ein": "11-0000014" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 114.0, "billed_charge": 214.0, "npi": ["1900000014"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10015", "description": "Batch item 15", "allowed_amounts": [ { "tin": { "ein": "11-0000015" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 115.0, "billed_charge": 215.0, "npi": ["1900000015"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10016", "description": "Batch item 16", "allowed_amounts": [ { "tin": { "ein": "11-0000016" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 116.0, "billed_charge": 216.0, "npi": ["1900000016"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10017", "description": "Batch item 17", "allowed_amounts": [ { "tin": { "ein": "11-0000017" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 117.0, "billed_charge": 217.0, "npi": ["1900000017"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10018", "description": "Batch item 18", "allowed_amounts": [ { "tin": { "ein": "11-0000018" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 118.0, "billed_charge": 218.0, "npi": ["1900000018"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10019", "description": "Batch item 19", "allowed_amounts": [ { "tin": { "ein": "11-0000019" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 119.0, "billed_charge": 219.0, "npi": ["1900000019"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10020", "description": "Batch item 20", "allowed_amounts": [ { "tin": { "ein": "11-0000020" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 120.0, "billed_charge": 220.0, "npi": ["1900000020"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10021", "description": "Batch item 21", "allowed_amounts": [ { "tin": { "ein": "11-0000021" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 121.0, "billed_charge": 221.0, "npi": ["1900000021"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10022", "description": "Batch item 22", "allowed_amounts": [ { "tin": { "ein": "11-0000022" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 122.0, "billed_charge": 222.0, "npi": ["1900000022"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10023", "description": "Batch item 23", "allowed_amounts": [ { "tin": { "ein": "11-0000023" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 123.0, "billed_charge": 223.0, "npi": ["1900000023"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10024", "description": "Batch item 24", "allowed_amounts": [ { "tin": { "ein": "11-0000024" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 124.0, "billed_charge": 224.0, "npi": ["1900000024"] } ] } ] },
+    { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "10025", "description": "Batch item 25", "allowed_amounts": [ { "tin": { "ein": "11-0000025" }, "billing_class": "professional", "service_code": "11", "payments": [ { "allowed_amount": 125.0, "billed_charge": 225.0, "npi": ["1900000025"] } ] } ] }
+  ]
+}
