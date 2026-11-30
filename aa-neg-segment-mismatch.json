@@ -1,0 +1,45 @@
+{
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "market_segment": "individual",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "lookback_period": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "out_of_network": [
+    {
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99214",
+      "description": "Office visit, established patient, moderate complexity",
+      "allowed_amounts": [
+        {
+          "tin": { "ein": "77-1234567", "business_name": "Harbor Internal Medicine" },
+          "billing_class": "professional",
+          "service_code": "11",
+          "payments": [
+            { "allowed_amount": 135.0, "billed_charge": 260.0, "npi": ["1800000001"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
