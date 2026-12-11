@@ -1,0 +1,27 @@
+{
+  "attestation": { "statements": ["To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."], "attester": { "name": "Dana Patel", "title": "Chief Compliance Officer", "organization": "ACME Health Plan, Inc." } },
+  "schema_version": "3.0.0",
+  "reporting_entity": { "name": "ACME Health Plan, Inc.", "type": "health_insurance_issuer" },
+  "network": { "network_id": "NET-SEG-PPO", "network_name": ["ACME Segmented PPO"] },
+  "reporting_period": { "start": "2026-10-01", "end": "2026-12-31" },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    { "provider_group_id": 0, "provider_groups": [ { "tin": { "ein": "60-6000002", "business_name": "Segment Two Hospital" }, "npi": ["1600000021"] } ] }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0, "provision_type": "stop_loss", "applies_to": "referenced_rates",
+      "trigger": { "measure": "length_of_stay_days", "threshold": 10 },
+      "method": { "negotiated_type": "per diem", "rate": 1600, "relation_to_rate": "in_place_of_rate" }
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs", "billing_code_type": "MS-DRG", "billing_code_type_version": "43", "billing_code": "871",
+      "description": "Septicemia or severe sepsis without MV >96 hours with MCC (segment 2; provider_group_id 0 here is a different group than in segment 1)",
+      "negotiated_rates": [
+        { "provider_references": [0], "negotiated_prices": [ { "negotiated_type": "negotiated", "negotiated_rate": 18750.0, "billing_class": "institutional", "setting": "inpatient", "payment_provision_ids": [0], "expiration_date": "9999-12-31" } ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "network": {
+    "network_id": "NET-CHOICE-PPO",
+    "network_name": ["ACME Choice PPO", "ACME Choice Preferred"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "related_files": {
+    "utilization_file": {
+      "description": "Utilization file for NET-CHOICE-PPO",
+      "location": "https://raw.githubusercontent.com/ravikaran2018-del/3.0/refs/heads/main/utilization-net-choice-ppo.json"
+    },
+    "taxonomy_file": {
+      "description": "Provider taxonomy mapping for NET-CHOICE-PPO",
+      "location": "https://raw.githubusercontent.com/ravikaran2018-del/3.0/refs/heads/main/taxonomy-net-choice-ppo.json"
+    }
+  },
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "11-1111111", "business_name": "Metro Physicians Group" },
+          "npi": ["1111111111", "1111111112"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        {
+          "tin": { "ein": "222222222", "business_name": "Riverside Orthopedics" },
+          "npi": ["1222222221", "1222222222", "1222222223"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 2,
+      "provider_groups": [
+        {
+          "tin": { "npi": "1333333331" },
+          "npi": ["1333333331"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 3,
+      "provider_groups": [
+        {
+          "tin": { "ein": "44-4444444", "business_name": "Lakeside Family Medicine" },
+          "npi": ["0"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 4,
+      "provider_groups": [
+        {
+          "tin": { "ein": "55-5555555", "business_name": "Northgate Cardiology" },
+          "npi": ["1555555551"]
+        },
+        {
+          "tin": { "ein": "66-6666666", "business_name": "Southgate Cardiology" },
+          "npi": ["1666666661", "1666666662"]
+        }
+      ]
+    }
+  ],
+  "service_code_sets": [
+    {
+      "service_code_set_id": 0,
+      "service_code": [
+        "01", "02", "03", "04", "05", "06", "07", "08", "09",
+        "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+        "20", "21", "22", "23", "24", "25", "26", "27",
+        "31", "32", "33", "34",
+        "41", "42",
+        "49",
+        "50", "51", "52", "53", "54", "55", "56", "57", "58",
+        "60", "61", "62",
+        "65", "66",
+        "71", "72",
+        "81",
+        "99"
+      ]
+    },
+    {
+      "service_code_set_id": 1,
+      "service_code": ["11", "19", "22", "24"]
+    }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 100000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 60,
+        "basis": "billed_charges",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "in_addition_to_rate"
+      },
+      "contract_text": "Charges exceeding $100,000 per claim are paid at 60 percent of billed charges above that amount, in addition to the contracted rate."
+    },
+    {
+      "provision_id": 1,
+      "provision_type": "other",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "negotiated_rate", "threshold": 500 },
+      "method": {
+        "negotiated_type": "negotiated",
+        "rate": 25,
+        "relation_to_rate": "greater_of_rate"
+      }
+    }
+  ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Primary care capitation - Lakeside Family Medicine and solo practitioner",
+      "provider_references": [2, 3],
+      "rate": 32.5,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "99213" }
+      ],
+      "expiration_date": "9999-12-31"
+    },
+    {
+      "capitation_id": 1,
+      "description": "Specialty capitation - office visits and HCPCS G-codes",
+      "provider_references": [0, 1],
+      "rate": 18.75,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "range_start": "99201", "range_end": "99215" },
+        { "billing_code_type": "HCPCS", "billing_code_type_version": "2026", "range_start": "G0001", "range_end": "G0999" }
+      ],
+      "expiration_date": "2027-06-30",
+      "additional_information": "Rate is the monthly equivalent of the contracted annual per-member amount."
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 85.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 92.5,
+              "billing_class": "professional",
+              "setting": "both",
+              "service_code_set_id": 0,
+              "expiration_date": "2027-12-31",
+              "additional_information": "Applies at every place of service."
+            }
+          ]
+        },
+        {
+          "provider_references": [2, 3, 4],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 80.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code_set_id": 1,
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99214",
+      "description": "Office or other outpatient visit, established patient, moderate complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 2],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "derived",
+              "negotiated_rate": 128.4,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11", "22"],
+              "billing_code_modifiers": ["25"],
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 131.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code_set_id": 1,
+              "payment_provision_ids": [1],
+              "expiration_date": "9999-12-31",
+              "additional_information": "Subject to the greater-of provision 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "27447",
+      "description": "Total knee arthroplasty",
+      "negotiated_rates": [
+        {
+          "provider_references": [1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "percentage",
+              "negotiated_rate": 125.0,
+              "billing_class": "professional",
+              "setting": "inpatient",
+              "service_code": ["21"],
+              "expiration_date": "9999-12-31",
+              "additional_information": "Percent of the Medicare fee schedule."
+            },
+            {
+              "negotiated_type": "per diem",
+              "negotiated_rate": 1500.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "2027-03-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "93000",
+      "description": "Electrocardiogram, routine, with interpretation and report",
+      "negotiated_rates": [
+        {
+          "provider_references": [4],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 22.1,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "billing_code_modifiers": ["26"],
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 14.35,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "billing_code_modifiers": ["TC", "KX"],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "HCPCS",
+      "billing_code_type_version": "2026",
+      "billing_code": "J1745",
+      "description": "Injection, infliximab, 10 mg",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 4],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 61.9,
+              "billing_class": "both",
+              "setting": "outpatient",
+              "service_code": ["11", "19", "22"],
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "derived",
+              "negotiated_rate": 58.0,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

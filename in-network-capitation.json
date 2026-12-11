@@ -1,0 +1,124 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "network": {
+    "network_id": "NET-CAP-HMO",
+    "network_name": ["ACME Capitated HMO"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "81-8100001", "business_name": "Pinnacle Primary Care" },
+          "npi": ["1810000011", "1810000012"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        {
+          "tin": { "npi": "1810000021" },
+          "npi": ["1810000021"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 2,
+      "provider_groups": [
+        {
+          "tin": { "ein": "81-8100003", "business_name": "Evergreen Behavioral Health" },
+          "npi": ["0"]
+        }
+      ]
+    }
+  ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Primary care PMPM - single covered code",
+      "provider_references": [0],
+      "rate": 28.0,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "99213" }
+      ],
+      "expiration_date": "9999-12-31"
+    },
+    {
+      "capitation_id": 1,
+      "description": "Primary care PMPM - code range",
+      "provider_references": [0, 1],
+      "rate": 41.25,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "range_start": "99201", "range_end": "99215" }
+      ],
+      "expiration_date": "2027-12-31"
+    },
+    {
+      "capitation_id": 2,
+      "description": "Behavioral health PMPM - multiple covered services and providers",
+      "provider_references": [1, 2],
+      "rate": 9.6,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "range_start": "90785", "range_end": "90899" },
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "96127" },
+        { "billing_code_type": "HCPCS", "billing_code_type_version": "2026", "range_start": "H0001", "range_end": "H0050" }
+      ],
+      "expiration_date": "9999-12-31",
+      "additional_information": "Carve-out for behavioral health services."
+    },
+    {
+      "capitation_id": 3,
+      "description": "Local-coded capitation arrangement",
+      "provider_references": [0, 1, 2],
+      "rate": 5.0,
+      "covered_services": [
+        { "billing_code_type": "LOCAL", "billing_code_type_version": "2026", "billing_code": "CAP-WELLNESS-01" }
+      ],
+      "expiration_date": "2027-03-31"
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 70.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "attestation": { "statements": ["To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."], "attester": { "name": "Dana Patel", "title": "Chief Compliance Officer", "organization": "ACME Health Plan, Inc." } },
+  "schema_version": "3.0.0",
+  "reporting_entity": { "name": "ACME Health Plan, Inc.", "type": "health_insurance_issuer" },
+  "network": { "network_id": "NET-NEG-UNKNOWN-PROVISION", "network_name": ["Negative - unknown payment_provision_id"] },
+  "reporting_period": { "start": "2026-10-01", "end": "2026-12-31" },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    { "provider_group_id": 0, "provider_groups": [ { "tin": { "ein": "11-1111111", "business_name": "Metro Physicians Group" }, "npi": ["1111111111"] } ] }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 1, "provision_type": "other", "applies_to": "referenced_rates",
+      "trigger": { "measure": "negotiated_rate", "threshold": 500 },
+      "method": { "negotiated_type": "negotiated", "rate": 25, "relation_to_rate": "greater_of_rate" }
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs", "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "99213",
+      "description": "Office visit, established patient (price names provision 42 which is not declared)",
+      "negotiated_rates": [
+        { "provider_references": [0], "negotiated_prices": [ { "negotiated_type": "negotiated", "negotiated_rate": 85.0, "billing_class": "professional", "setting": "outpatient", "service_code": ["11"], "payment_provision_ids": [1, 42], "expiration_date": "9999-12-31" } ] }
+      ]
+    }
+  ]
+}

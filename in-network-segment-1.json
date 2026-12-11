@@ -1,0 +1,28 @@
+{
+  "attestation": { "statements": ["To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."], "attester": { "name": "Dana Patel", "title": "Chief Compliance Officer", "organization": "ACME Health Plan, Inc." } },
+  "schema_version": "3.0.0",
+  "reporting_entity": { "name": "ACME Health Plan, Inc.", "type": "health_insurance_issuer" },
+  "network": { "network_id": "NET-SEG-PPO", "network_name": ["ACME Segmented PPO"] },
+  "reporting_period": { "start": "2026-10-01", "end": "2026-12-31" },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    { "provider_group_id": 0, "provider_groups": [ { "tin": { "ein": "11-1111111", "business_name": "Metro Physicians Group" }, "npi": ["1111111111", "1111111112"] } ] },
+    { "provider_group_id": 1, "provider_groups": [ { "tin": { "ein": "60-6000001", "business_name": "Segment One Clinic" }, "npi": ["1600000011"] } ] }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs", "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "99213",
+      "description": "Office visit, established patient (segment 1; same provider as NET-CHOICE-PPO group 0 at a different price)",
+      "negotiated_rates": [
+        { "provider_references": [0, 1], "negotiated_prices": [ { "negotiated_type": "negotiated", "negotiated_rate": 78.0, "billing_class": "professional", "setting": "outpatient", "service_code": ["11"], "expiration_date": "9999-12-31" } ] }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs", "billing_code_type": "CPT", "billing_code_type_version": "2026", "billing_code": "99214",
+      "description": "Office visit, established patient, moderate complexity (segment 1)",
+      "negotiated_rates": [
+        { "provider_references": [0], "negotiated_prices": [ { "negotiated_type": "negotiated", "negotiated_rate": 118.0, "billing_class": "professional", "setting": "outpatient", "service_code": ["11"], "expiration_date": "9999-12-31" } ] }
+      ]
+    }
+  ]
+}

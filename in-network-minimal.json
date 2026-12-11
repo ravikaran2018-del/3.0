@@ -1,0 +1,59 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer"
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "network": {
+    "network_id": "NET-MIN-EPO",
+    "network_name": ["ACME Minimal EPO"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "91-9100001", "business_name": "Minimal Medical Group" },
+          "npi": ["1910000011"]
+        }
+      ]
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 75.0,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

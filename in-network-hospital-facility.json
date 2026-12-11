@@ -1,0 +1,388 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer",
+      "organization": "ACME Health Plan, Inc."
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "health_insurance_issuer"
+  },
+  "network": {
+    "network_id": "NET-HOSP-PPO",
+    "network_name": ["ACME Hospital Select"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "77-7770001", "business_name": "Lakeview Medical Center" },
+          "npi": ["1777000011"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        {
+          "tin": { "ein": "77-7770002", "business_name": "Summit Regional Hospital" },
+          "npi": ["1777000021", "1777000022"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 2,
+      "provider_groups": [
+        {
+          "tin": { "ein": "77-7770003", "business_name": "Harbor Children's Hospital" },
+          "npi": ["0"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 3,
+      "provider_groups": [
+        {
+          "tin": { "ein": "77-7770004", "business_name": "Valley Surgical Center" },
+          "npi": ["1777000041"]
+        }
+      ]
+    }
+  ],
+  "service_code_sets": [
+    {
+      "service_code_set_id": 0,
+      "service_code": ["21", "22", "23", "24"]
+    }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 250000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 75,
+        "basis": "billed_charges",
+        "application": "full_amount",
+        "relation_to_rate": "in_place_of_rate"
+      },
+      "contract_text": "Claims with billed charges above $250,000 are paid at 75 percent of total billed charges in place of the case rate."
+    },
+    {
+      "provision_id": 1,
+      "provision_type": "outlier",
+      "applies_to": "referenced_rates",
+      "cost_to_charge_ratios": [
+        { "npi": "1777000011", "ratio": 0.35 },
+        { "tin": { "ein": "77-7770002", "business_name": "Summit Regional Hospital" }, "ratio": 0.42 }
+      ],
+      "trigger": { "measure": "estimated_cost", "threshold": 75000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 80,
+        "basis": "estimated_cost",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "in_addition_to_rate"
+      },
+      "contract_text": "Estimated cost above $75,000 is paid at 80 percent of the amount above the threshold, in addition to the case rate."
+    },
+    {
+      "provision_id": 2,
+      "provision_type": "stop_loss",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "length_of_stay_days", "threshold": 14 },
+      "method": {
+        "negotiated_type": "per diem",
+        "rate": 1800,
+        "relation_to_rate": "in_addition_to_rate"
+      }
+    },
+    {
+      "provision_id": 3,
+      "provision_type": "stop_loss",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "allowed_amount", "threshold": 200000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 90,
+        "basis": "allowed_amount",
+        "application": "full_amount",
+        "relation_to_rate": "lesser_of_rate"
+      }
+    },
+    {
+      "provision_id": 4,
+      "provision_type": "other",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 50000 },
+      "method": {
+        "negotiated_type": "negotiated",
+        "rate": 5000,
+        "relation_to_rate": "in_addition_to_rate"
+      }
+    },
+    {
+      "provision_id": 5,
+      "provision_type": "outlier",
+      "applies_to": "referenced_rates",
+      "cost_to_charge_ratios": [
+        { "npi": "1777000021", "ratio": 0.5 }
+      ],
+      "trigger": { "measure": "billed_charges", "threshold": 100000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 70,
+        "basis": "estimated_cost",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "greater_of_rate"
+      }
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "470",
+      "description": "Major hip and knee joint replacement or reattachment of lower extremity without MCC",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 32000.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "payment_provision_ids": [1, 2],
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "per diem",
+              "negotiated_rate": 4200.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "payment_provision_ids": [2],
+              "expiration_date": "2027-06-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "291",
+      "description": "Heart failure and shock with MCC",
+      "negotiated_rates": [
+        {
+          "provider_references": [1, 2],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 14850.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "payment_provision_ids": [3, 5],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "APR-DRG",
+      "billing_code_type_version": "40",
+      "billing_code": "720",
+      "description": "Septicemia and disseminated infections",
+      "severity_of_illness": "3",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 21400.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "APR-DRG",
+      "billing_code_type_version": "40",
+      "billing_code": "720",
+      "description": "Septicemia and disseminated infections",
+      "severity_of_illness": "4",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 38900.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "APC",
+      "billing_code_type_version": "2026",
+      "billing_code": "5192",
+      "description": "Level 2 endovascular procedures",
+      "negotiated_rates": [
+        {
+          "provider_references": [3],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 3120.0,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "payment_provision_ids": [4],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "RC",
+      "billing_code_type_version": "2026",
+      "billing_code": "0450",
+      "description": "Emergency room - general classification",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 1, 2],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "percentage",
+              "negotiated_rate": 65.0,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "expiration_date": "9999-12-31",
+              "additional_information": "Percent of billed charges."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "43239",
+      "description": "Upper GI endoscopy with biopsy",
+      "negotiated_rates": [
+        {
+          "provider_references": [3, 0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 640.0,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "expiration_date": "9999-12-31"
+            },
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 215.0,
+              "billing_class": "both",
+              "setting": "outpatient",
+              "service_code_set_id": 0,
+              "billing_code_modifiers": ["52"],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "bundle",
+      "billing_code_type": "LOCAL",
+      "billing_code_type_version": "2026",
+      "billing_code": "BUNDLE-MATERNITY-01",
+      "description": "Global maternity care bundle",
+      "negotiated_rates": [
+        {
+          "provider_references": [1, 2],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 9800.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ],
+      "bundled_codes": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "billing_code": "59400",
+          "description": "Routine obstetric care including antepartum, delivery, and postpartum"
+        },
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "billing_code": "59510"
+        },
+        {
+          "billing_code_type": "MS-DRG",
+          "billing_code_type_version": "43",
+          "billing_code": "807",
+          "description": "Vaginal delivery without sterilization or D&C without CC/MCC"
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "NDC",
+      "billing_code_type_version": "2026",
+      "billing_code": "00006027731",
+      "description": "Specialty drug, single-dose vial",
+      "negotiated_rates": [
+        {
+          "provider_references": [1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "derived",
+              "negotiated_rate": 1875.5,
+              "billing_class": "institutional",
+              "setting": "outpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

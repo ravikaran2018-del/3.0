@@ -1,0 +1,120 @@
+{
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office visit, established patient - items listed before the dictionaries",
+      "negotiated_rates": [
+        {
+          "provider_references": [0, 1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 82.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code_set_id": 0,
+              "payment_provision_ids": [1],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "470",
+      "description": "Major joint replacement without MCC",
+      "negotiated_rates": [
+        {
+          "provider_references": [1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 30500.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Primary care PMPM listed before the provider dictionary",
+      "provider_references": [0],
+      "rate": 30.0,
+      "covered_services": [
+        { "billing_code_type": "CPT", "billing_code_type_version": "2026", "range_start": "99201", "range_end": "99215" }
+      ],
+      "expiration_date": "9999-12-31"
+    }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 150000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 70,
+        "basis": "billed_charges",
+        "application": "full_amount",
+        "relation_to_rate": "in_place_of_rate"
+      }
+    },
+    {
+      "provision_id": 1,
+      "provision_type": "other",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "negotiated_rate", "threshold": 400 },
+      "method": {
+        "negotiated_type": "negotiated",
+        "rate": 20,
+        "relation_to_rate": "lesser_of_rate"
+      }
+    }
+  ],
+  "service_code_sets": [
+    { "service_code_set_id": 0, "service_code": ["11", "19", "22"] }
+  ],
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        { "tin": { "ein": "12-3400001", "business_name": "Late Dictionary Clinic" }, "npi": ["1234000011", "1234000012"] }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        { "tin": { "ein": "12-3400002", "business_name": "Late Dictionary Hospital" }, "npi": ["1234000021"] }
+      ]
+    }
+  ],
+  "related_files": {
+    "taxonomy_file": {
+      "description": "Provider taxonomy mapping for NET-ORDER-PPO",
+      "location": "https://raw.githubusercontent.com/ravikaran2018-del/3.0/refs/heads/main/taxonomy-net-order-ppo.json"
+    }
+  },
+  "last_updated_on": "2026-10-15",
+  "reporting_period": { "start": "2026-10-01", "end": "2026-12-31" },
+  "network": { "network_id": "NET-ORDER-PPO", "network_name": ["ACME Out-of-Order PPO"] },
+  "reporting_entity": { "name": "ACME Health Plan, Inc.", "type": "health_insurance_issuer" },
+  "schema_version": "3.0.0",
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": { "name": "Dana Patel", "title": "Chief Compliance Officer", "organization": "ACME Health Plan, Inc." }
+  }
+}
