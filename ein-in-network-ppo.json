@@ -1,0 +1,150 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer"
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "third_party_administrator"
+  },
+  "network": {
+    "network_id": "NET-SIMPLE-PPO",
+    "network_name": ["ACME Simple PPO"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "81-8100001", "business_name": "EIN PPO Medical Group" },
+          "npi": ["1810000011", "1810000012"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        {
+          "tin": { "ein": "81-8100002", "business_name": "EIN PPO Hospital" },
+          "npi": ["1810000021"]
+        }
+      ]
+    }
+  ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Preventive care PMPM - single covered code",
+      "provider_references": [0],
+      "rate": 22.5,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "billing_code": "99395"
+        }
+      ],
+      "expiration_date": "9999-12-31"
+    },
+    {
+      "capitation_id": 1,
+      "description": "Preventive care and hospital PMPM - code range",
+      "provider_references": [0, 1],
+      "rate": 36.0,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "range_start": "99381",
+          "range_end": "99397"
+        }
+      ],
+      "expiration_date": "2027-12-31",
+      "additional_information": "Rate is the monthly equivalent of the contracted annual per-member amount."
+    }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 100000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 60,
+        "basis": "billed_charges",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "in_addition_to_rate"
+      },
+      "contract_text": "Charges above $100,000 per claim are paid at 60 percent of billed charges above that amount, in addition to the contracted rate."
+    },
+    {
+      "provision_id": 1,
+      "provision_type": "stop_loss",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "length_of_stay_days", "threshold": 10 },
+      "method": {
+        "negotiated_type": "per diem",
+        "rate": 1500,
+        "relation_to_rate": "in_place_of_rate"
+      }
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 95.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "871",
+      "description": "Septicemia or severe sepsis without MV >96 hours with MCC",
+      "negotiated_rates": [
+        {
+          "provider_references": [1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 14500.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31",
+              "payment_provision_ids": [1]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

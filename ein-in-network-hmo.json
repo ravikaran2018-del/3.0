@@ -1,0 +1,150 @@
+{
+  "attestation": {
+    "statements": [
+      "To the best of its knowledge and belief, this plan or issuer has included all applicable information in accordance with the requirements of 45 CFR 147.212, and the information encoded is true, accurate, and complete as of the date in the file."
+    ],
+    "attester": {
+      "name": "Dana Patel",
+      "title": "Chief Compliance Officer"
+    }
+  },
+  "schema_version": "3.0.0",
+  "reporting_entity": {
+    "name": "ACME Health Plan, Inc.",
+    "type": "third_party_administrator"
+  },
+  "network": {
+    "network_id": "NET-SIMPLE-HMO",
+    "network_name": ["ACME Simple HMO"]
+  },
+  "reporting_period": {
+    "start": "2026-10-01",
+    "end": "2026-12-31"
+  },
+  "last_updated_on": "2026-10-15",
+  "provider_references": [
+    {
+      "provider_group_id": 0,
+      "provider_groups": [
+        {
+          "tin": { "ein": "82-8200001", "business_name": "EIN HMO Primary Care" },
+          "npi": ["1820000011", "1820000012"]
+        }
+      ]
+    },
+    {
+      "provider_group_id": 1,
+      "provider_groups": [
+        {
+          "tin": { "ein": "82-8200002", "business_name": "EIN HMO Hospital" },
+          "npi": ["1820000021"]
+        }
+      ]
+    }
+  ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Primary care PMPM - single covered code",
+      "provider_references": [0],
+      "rate": 28.0,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "billing_code": "99214"
+        }
+      ],
+      "expiration_date": "9999-12-31"
+    },
+    {
+      "capitation_id": 1,
+      "description": "Primary care and hospital PMPM - code range",
+      "provider_references": [0, 1],
+      "rate": 41.25,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "range_start": "99201",
+          "range_end": "99215"
+        }
+      ],
+      "expiration_date": "2027-12-31",
+      "additional_information": "Rate is the monthly equivalent of the contracted annual per-member amount."
+    }
+  ],
+  "payment_provisions": [
+    {
+      "provision_id": 0,
+      "provision_type": "outlier",
+      "applies_to": "all_rates",
+      "trigger": { "measure": "billed_charges", "threshold": 75000 },
+      "method": {
+        "negotiated_type": "percentage",
+        "rate": 50,
+        "basis": "billed_charges",
+        "application": "amount_above_threshold",
+        "relation_to_rate": "in_addition_to_rate"
+      },
+      "contract_text": "Charges above $75,000 per claim are paid at 50 percent of billed charges above that amount, in addition to the contracted rate."
+    },
+    {
+      "provision_id": 1,
+      "provision_type": "stop_loss",
+      "applies_to": "referenced_rates",
+      "trigger": { "measure": "length_of_stay_days", "threshold": 7 },
+      "method": {
+        "negotiated_type": "per diem",
+        "rate": 1200,
+        "relation_to_rate": "in_place_of_rate"
+      }
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "CPT",
+      "billing_code_type_version": "2026",
+      "billing_code": "99214",
+      "description": "Office or other outpatient visit, established patient, moderate complexity",
+      "negotiated_rates": [
+        {
+          "provider_references": [0],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 130.0,
+              "billing_class": "professional",
+              "setting": "outpatient",
+              "service_code": ["11"],
+              "expiration_date": "9999-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "470",
+      "description": "Major hip and knee joint replacement without MCC",
+      "negotiated_rates": [
+        {
+          "provider_references": [1],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 16500.0,
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "expiration_date": "9999-12-31",
+              "payment_provision_ids": [1]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
