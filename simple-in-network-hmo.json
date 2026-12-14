@@ -42,6 +42,38 @@
       ]
     }
   ],
+  "capitation_arrangements": [
+    {
+      "capitation_id": 0,
+      "description": "Primary care PMPM - single covered code",
+      "provider_references": [0],
+      "rate": 28.0,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "billing_code": "99214"
+        }
+      ],
+      "expiration_date": "9999-12-31"
+    },
+    {
+      "capitation_id": 1,
+      "description": "Primary care and imaging PMPM - code range",
+      "provider_references": [0, 1],
+      "rate": 41.25,
+      "covered_services": [
+        {
+          "billing_code_type": "CPT",
+          "billing_code_type_version": "2026",
+          "range_start": "99201",
+          "range_end": "99215"
+        }
+      ],
+      "expiration_date": "2027-12-31",
+      "additional_information": "Rate is the monthly equivalent of the contracted annual per-member amount."
+    }
+  ],
   "in_network": [
     {
       "negotiation_arrangement": "ffs",
